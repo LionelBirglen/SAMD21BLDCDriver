@@ -46,7 +46,7 @@ The decoupling capacitors close to that chip are recommended but can be left unp
 
 There are four LEDs located besides the motor soldering pads, the red one indicates that 3.3V power is active. The other three are available to the user, if you use the Seeestudio firmware, one will blink during serial communication (green) and the other two (orange) are connected to the Rx/Tx lines.
 
-Powering the board with 3.3V is done through either the USB-C lines or the XT30 power connector. Switching from one power source to the other is automatic since both lines are OR-ed and protected with 1N5819WS diodes. Maximal input voltage is 25V. **Careful there is no reverse polarity or overcurrent protection on the input, swapping the XT30 lines will destroy the board!**
+Powering the board is done through the XT30 power connector but for programming, only plugging the USB-C connector is needed. The 3.3V needed by the SAMD21 microcontroller can be obtained from either the XT30 or USB-C connector and both can be connected at the same time safely. Switching from one power source to the other for the SAMD21 is automatic since both sources are OR-ed and protected with 1N5819WS diodes. To actually move the motor, power delivery through the XT30 connector is required though. Maximal input voltage on the XT30 connector is 25V. **Careful there is no reverse polarity or overcurrent protection on the input, swapping the XT30 lines will destroy the board!**
 
 ## Software and Enclosures
 
@@ -59,7 +59,7 @@ For actual control of the motor, the SimpleFOC library works very well and is re
 - `Gerber/`: zip file with the gerber and drill files for manufacturing. PCA files are also provided if factory assembly is desired: bom and verified component location files (see note below)
 - `Media/`: general pics and videos
 
-Note: since only the AS5048A is on the backside, manual soldering of the latter is assumed. Single face PCBA costs significantly less so almost all components were placed on the front. Only the AS5048A needs to be soldered on the back.
+Note: since only the AS5048A is on the backside, manual soldering of the latter is recommended and the assembly files assume this (namely the AS5048A is not included in the fabrication files). Single face PCBA costs significantly less so almost all components were placed on the front. Only the AS5048A needs to be soldered on the back.
 
 ## Pictures
 
